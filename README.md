@@ -14,7 +14,8 @@ A high-performance, ultra-thin split ergonomic keyboard designed for enthusiasts
 ## ⌨️ Keymap Notes (Windows base layer)
 
 * **Pinky keys are plain:** `A` and `;` on both base layers are normal keys (no GUI hold). **Win** is still available via the `A` + `;` combo (sticky Win: press a chord key, or wait 5 s for the Start menu).
-* **NAV layer:** hold the left inner thumb (**DELETE**; tap = Delete) — or hold `X` / `.` — and every text-navigation shortcut is a single key (no separate modifiers to hold):
+* **NAV layer:** hold `X` / `.` for arrows, Home/End, PgUp/PgDn (unchanged).
+* **EDIT layer:** hold the left inner thumb (**DELETE**; tap = Delete) and every text-navigation shortcut is a single key (no separate modifiers to hold):
 
 | | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -25,7 +26,7 @@ A high-performance, ultra-thin split ergonomic keyboard designed for enthusiasts
 | **Right – move, home** | Home | ← | ↓ | → | End |
 | **Right – bottom** | Tab | Alt+Shift+Tab | Alt+Tab | Ctrl+Shift+Tab | Ctrl+Tab |
 
-* **Alt+Tab:** tap the Alt+Tab key (`,`) repeatedly to cycle (`M` cycles backwards); Alt stays held until you release the NAV thumb, which selects the window.
+* **Alt+Tab:** tap the Alt+Tab key (`,`) repeatedly to cycle (`M` cycles backwards); Alt stays held until you release the EDIT thumb, which selects the window.
 * Note: the images in `images/keymap/` (e.g. `sweep-win.png`, `sweep-nav.png`) predate this layout.
 
 ## 🤝 Support & Links

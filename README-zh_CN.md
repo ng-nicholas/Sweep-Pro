@@ -11,7 +11,8 @@
 ## ⌨️ 键位说明（Windows 基础层）
 
 * **小指键为普通按键：** 两个基础层上的 `A` 和 `;` 不再带 GUI 长按。**Win** 键可通过 `A` + `;` 组合键使用。
-* **NAV 层：** 按住左手内侧拇指键（**DELETE**，轻点 = Delete）或按住 `X` / `.`，所有光标移动/选择/窗口切换快捷键都只需单键：右手移动（←↓↑→、Ctrl+←/→、Home/End、PgUp/PgDn），左手选择（Shift / Ctrl+Shift 加方向键），右下排切换窗口与标签页（`,` = Alt+Tab，`M` = 反向，`/` = Ctrl+Tab 等）。Alt+Tab 在松开 NAV 拇指键后才释放 Alt。
+* **NAV 层：** 按住 `X` / `.`，使用方向键等（不变）。
+* **EDIT 层：** 按住左手内侧拇指键（**DELETE**，轻点 = Delete），所有光标移动/选择/窗口切换快捷键都只需单键：右手移动（←↓↑→、Ctrl+←/→、Home/End、PgUp/PgDn），左手选择（Shift / Ctrl+Shift 加方向键），右下排切换窗口与标签页（`,` = Alt+Tab，`M` = 反向，`/` = Ctrl+Tab 等）。Alt+Tab 在松开 EDIT 拇指键后才释放 Alt。
 * 详细键位表见英文 [README](README.md)。
 
 ## 固件开发
