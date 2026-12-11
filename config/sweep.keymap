@@ -17,7 +17,7 @@
 #define WIN    0   // Base – WIN variant (Ctrl=F/J, GUI=D/K)
 #define MAC    1   // Base – QWERTY, GACS home row mods (Mac: Ctrl=D/K, GUI=F/J)
 #define ENCTOG 2   // Encoder-alternate (all-trans, sensor-bindings only)
-#define NAV    3   // Navigation / arrows  (hold left inner thumb)
+#define NAV    3   // Navigation / select / window-switch (hold DELETE thumb, or hold X / .)
 #define NUM    4   // Numbers / F-keys     (hold right inner thumb)
 #define SYM    5   // Symbols              (tri-layer: NAV+NUM)
 #define MOUSE  6   // Mouse / trackpad     (toggle)
@@ -453,6 +453,37 @@
             delay-ms = <0>;
         };
 
+        // ─── Thumb layer-tap (DELETE → NAV) ──────────────────────────────────
+        // Hold = NAV layer, tap = DELETE. No require-prior-idle so a fast
+        // "type then hold thumb" still activates the layer instead of Delete.
+
+        lt_th: layer_tap_thumb {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        // ─── NAV Alt+Tab swappers (tab / shift-tab share one Alt session) ────
+        // Alt stays held while the NAV layer is active; releasing the thumb
+        // releases Alt and selects the window. Positions 26/27 = M and comma.
+
+        nav_swap: nav_swap {
+            compatible = "zmk,behavior-smart-toggle";
+            #binding-cells = <0>;
+            bindings = <&kp LALT>, <&kp TAB>;
+            ignored-key-positions = <26 27>;
+        };
+
+        nav_swap_rev: nav_swap_rev {
+            compatible = "zmk,behavior-smart-toggle";
+            #binding-cells = <0>;
+            bindings = <&kp LALT>, <&kp LS(TAB)>;
+            ignored-key-positions = <26 27>;
+        };
+
         // ─── Win sticky-key (combo trigger) ──────────────────────────────────
         // Fires LGUI immediately; awaits a chord key for up to 5 s.
         // - 2nd key pressed       → Win+key chord, LGUI releases (quick-release)
@@ -571,9 +602,9 @@
             display-name = "BASE";
             bindings = <
 &kp Q        &kp W        &kp E                  &kp R          &kp T       &kp Y       &kp U          &kp I                &kp O            &kp P
-&hml LGUI A  &hml LALT S  &hrsc LEFT_SHIFT D     &hrsc LCTRL F  &kp G       &kp H       &hrsc RCTRL J  &hrsc RIGHT_SHIFT K  &hmr RALT L      &hmr RGUI SEMI
+&kp A         &hml LALT S  &hrsc LEFT_SHIFT D     &hrsc LCTRL F  &kp G       &kp H       &hrsc RCTRL J  &hrsc RIGHT_SHIFT K  &hmr RALT L      &kp SEMI    
 &lt_tp 6 Z   &lt_tp 3 X   &lt_tp 4 C             &lt_tp 5 V     &ds_kp 0 B  &ds_kp 0 N  &lt_tp 5 M     &lt_tp 4 COMMA       &lt_tp 3 PERIOD  &lt_tp 6 SLASH
-                          &hml LALT PRINTSCREEN  &kp DELETE     &td_spc     &td_spc     &kp BACKSPACE  &kp ESCAPE
+                          &hml LALT PRINTSCREEN  &lt_th NAV DELETE &td_spc  &td_spc     &kp BACKSPACE  &kp ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll_v &enc_scroll_h>;
@@ -583,9 +614,9 @@
             display-name = "BASEALT";
             bindings = <
 &kp Q        &kp W        &kp E                  &kp R          &kp T       &kp Y          &kp U          &kp I                &kp O            &kp P
-&hml LGUI A  &hml LALT S  &hrsc LEFT_SHIFT D     &hrsc LCTRL F  &kp G       &kp H          &hrsc RCTRL J  &hrsc RIGHT_SHIFT K  &hmr RALT L      &hmr RGUI SEMI
+&kp A         &hml LALT S  &hrsc LEFT_SHIFT D     &hrsc LCTRL F  &kp G       &kp H          &hrsc RCTRL J  &hrsc RIGHT_SHIFT K  &hmr RALT L      &kp SEMI    
 &lt_tp 6 Z   &lt_tp 3 X   &lt_tp 4 C             &lt_tp 5 V     &ds_kp 0 B  &ds_kp 0 N     &lt_tp 5 M     &lt_tp 4 COMMA       &lt_tp 3 PERIOD  &lt_tp 6 SLASH
-                          &hml LALT PRINTSCREEN  &td_spc        &kp DELETE  &kp BACKSPACE  &td_spc        &kp ESCAPE
+                          &hml LALT PRINTSCREEN  &td_spc        &lt_th NAV DELETE  &kp BACKSPACE  &td_spc        &kp ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll_v &enc_scroll_h>;
@@ -614,10 +645,10 @@
         nav_layer {
             display-name = "NAV";
             bindings = <
-&kp PAGE_UP    &kp END   &kp UP    &kp HOME   &kp CAPS  &kp CAPS  &kp HOME  &kp UP    &kp END    &kp PAGE_UP
-&kp PAGE_DOWN  &kp LEFT  &kp DOWN  &kp RIGHT  &kp TAB   &kp TAB   &kp LEFT  &kp DOWN  &kp RIGHT  &kp PAGE_DOWN
-&none          &trans    &trans    &trans     &trans    &trans    &trans    &trans    &trans     &none
-                         &trans    &trans     &trans    &trans    &trans    &trans
+&kp LC(LS(HOME))  &kp LC(LS(LEFT))  &kp LS(UP)    &kp LC(LS(RIGHT))  &kp LC(LS(END))  &kp PAGE_UP  &kp LC(LEFT)  &kp UP    &kp LC(RIGHT)  &kp PAGE_DOWN
+&kp LS(HOME)      &kp LS(LEFT)      &kp LS(DOWN)  &kp LS(RIGHT)      &kp LS(END)      &kp HOME     &kp LEFT      &kp DOWN  &kp RIGHT      &kp END
+&kp CAPS          &trans            &trans        &kp LS(TAB)        &kp LG(TAB)      &kp TAB      &nav_swap_rev &nav_swap &kp LC(LS(TAB)) &kp LC(TAB)
+                                    &trans        &trans             &trans           &trans       &trans        &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp C_BRI_DEC C_BRI_UP>;
