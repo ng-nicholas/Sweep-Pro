@@ -11,6 +11,23 @@ A high-performance, ultra-thin split ergonomic keyboard designed for enthusiasts
 
 * [Local firmware build](docs/en/local-build.md)
 
+## ⌨️ Keymap Notes (Windows base layer)
+
+* **Pinky keys are plain:** `A` and `;` on both base layers are normal keys (no GUI hold). **Win** is still available via the `A` + `;` combo (sticky Win: press a chord key, or wait 5 s for the Start menu).
+* **NAV layer:** hold the left inner thumb (**DELETE**; tap = Delete) — or hold `X` / `.` — and every text-navigation shortcut is a single key (no separate modifiers to hold):
+
+| | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Left – select, top** | Ctrl+Shift+Home | Ctrl+Shift+← | Shift+↑ | Ctrl+Shift+→ | Ctrl+Shift+End |
+| **Left – select, home** | Shift+Home | Shift+← | Shift+↓ | Shift+→ | Shift+End |
+| **Left – bottom** | Caps | – | – | Shift+Tab | Win+Tab |
+| **Right – move, top** | PgUp | Ctrl+← | ↑ | Ctrl+→ | PgDn |
+| **Right – move, home** | Home | ← | ↓ | → | End |
+| **Right – bottom** | Tab | Alt+Shift+Tab | Alt+Tab | Ctrl+Shift+Tab | Ctrl+Tab |
+
+* **Alt+Tab:** tap the Alt+Tab key (`,`) repeatedly to cycle (`M` cycles backwards); Alt stays held until you release the NAV thumb, which selects the window.
+* Note: the images in `images/keymap/` (e.g. `sweep-win.png`, `sweep-nav.png`) predate this layout.
+
 ## 🤝 Support & Links
 
 * **Taobao Store:** Search "ferris sweep" on Taobao ([ferris sweep](https://item.taobao.com/item.htm?ft=t&id=1021093959607))
