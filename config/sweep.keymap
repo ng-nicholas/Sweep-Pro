@@ -255,16 +255,19 @@
         // ─── Home row mod (hold-tap) ─────────────────────────────────────────
         // Balanced flavor + generous idle guard to avoid accidental mod fires
         // during fast typing with full GACS layout.
-        // ─── Layer-tap (used for thumb layer activation) ──────────────────────
-        // Tap-preferred so quick thumb taps always register the tap keycode.
+        // ─── Layer-tap (bottom row: Z X C V / M , . /) ───────────────────────
+        // Balanced: the layer activates as soon as another key is pressed and
+        // released while held, without waiting out the tapping term. Small
+        // 50ms idle guard only filters the fastest rolls; a longer guard made
+        // "type then hold V" resolve as a tap and auto-repeat the letter.
 
         lt_tp: layer_tap_tap_preferred {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
+            flavor = "balanced";
             tapping-term-ms = <200>;
             quick-tap-ms = <150>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <50>;
             bindings = <&mo>, <&kp>;
         };
 
